@@ -16,13 +16,13 @@ Aplicativo multiplataforma desenvolvido em **Flutter** para pesquisar jogos e ar
 
 ## 📥 Downloads — v2.0
 
-Acesse a **[Release v2.0.0](https://github.com/JulianoHOmega/PS2-Store-Desktop-Mobile/releases/tag/v2.0.0)** para conferir todos os arquivos publicados.
+Acesse a **[Release v2.0.0](https://github.com/JulianoHOmega/OmegaPs2Store/releases/tag/v2.0.1)** para conferir todos os arquivos publicados.
 
 | Plataforma | Download |
 | --- | --- |
-| 🪟 Windows | [PS2Store-Windows.2.zip](https://github.com/JulianoHOmega/PS2-Store-Desktop-Mobile/releases/download/v2.0.1/PS2Store-Windows.zip) |
-| 🐧 Linux | [PS2Store-Linux.tar.gz](https://github.com/JulianoHOmega/PS2-Store-Desktop-Mobile/releases/download/v2.0.1/PS2Store-Linux.tar.gz) |
-| 📱 Android | [app-release.apk](https://github.com/JulianoHOmega/PS2-Store-Desktop-Mobile/releases/download/v2.0.1/PS2Store-Android.apk) |
+| 🪟 Windows | [PS2Store-Windows.2.zip](https://github.com/JulianoHOmega/OmegaPs2Store/releases/download/v2.0.1/PS2Store-Windows.zip) |
+| 🐧 Linux | [PS2Store-Linux.tar.gz](https://github.com/JulianoHOmega/OmegaPs2Store/releases/download/v2.0.1/PS2Store-Linux.zip) |
+| 📱 Android | [app-release.apk](https://github.com/JulianoHOmega/OmegaPs2Store/releases/download/v2.0.1/PS2Store-Android-APK.zip) |
 
 ## 🚀 Instalação
 
@@ -66,7 +66,7 @@ O projeto utiliza **GitHub Actions** para compilar os pacotes das plataformas. V
 
 ## 🤝 Como contribuir
 
-Contribuições são bem-vindas! Você pode abrir uma [Issue](https://github.com/JulianoHOmega/PS2-Store-Desktop-Mobile/issues) para relatar problemas ou propor melhorias e enviar um [Pull Request](https://github.com/JulianoHOmega/PS2-Store-Desktop-Mobile/pulls) com alterações.
+Contribuições são bem-vindas! Você pode abrir uma [Issue](https://github.com/JulianoHOmega/OmegaPs2Store/issues) para relatar problemas ou propor melhorias e enviar um [Pull Request](https://github.com/JulianoHOmega/OmegaPs2Store/pulls) com alterações.
 
 Leia o [guia de contribuição](CONTRIBUTING.md) antes de enviar código. Evite incluir jogos comerciais, ROMs, ISOs protegidas, chaves, tokens ou links que violem direitos de terceiros.
 
