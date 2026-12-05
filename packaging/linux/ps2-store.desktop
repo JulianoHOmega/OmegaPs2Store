@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=PS2 Store
+Name=OmegaPs2Store
 Comment=Pesquisa de jogos para PS2
-Exec=ps2_store
+Exec=OmegaPs2Store
 Icon=ps2-store
 Terminal=false
 Categories=Game;
-StartupWMClass=ps2_store
+StartupWMClass=com.example.ps2_store

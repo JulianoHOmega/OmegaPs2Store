@@ -11,6 +11,13 @@ import 'multi_source_search.dart';
 import 'download_history.dart';
 import 'result_presentation.dart';
 
+// Identidade visual compartilhada com o OmegaCollection.
+const omegaRed = Color(0xFFC81024);
+const omegaSilver = Color(0xFFC7CBD2);
+const omegaBackground = Color(0xFF111216);
+const omegaCard = Color(0xFF22252D);
+const omegaLink = Color(0xFFFF737E);
+
 const remoteCatalogUrl = String.fromEnvironment('CATALOG_URL', defaultValue: '');
 
 void main() => runApp(const Ps2StoreApp());
@@ -36,9 +43,30 @@ class Ps2StoreApp extends StatelessWidget {
   const Ps2StoreApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'PS2 STORE by JulianoHOmega', debugShowCheckedModeBanner: false,
+    title: 'OmegaPs2Store', debugShowCheckedModeBanner: false,
     theme: ThemeData(useMaterial3: true, brightness: Brightness.dark,
-      colorSchemeSeed: const Color(0xff368ce7), scaffoldBackgroundColor: const Color(0xff091322)),
+      scaffoldBackgroundColor: omegaBackground,
+      colorScheme: ColorScheme.fromSeed(seedColor: omegaRed, brightness: Brightness.dark).copyWith(
+        primary: omegaRed, onPrimary: Colors.white,
+        primaryContainer: const Color(0xFF710B19), onPrimaryContainer: Colors.white,
+        secondary: omegaRed, onSecondary: Colors.white,
+        secondaryContainer: const Color(0xFF710B19), onSecondaryContainer: Colors.white,
+        surface: omegaBackground, onSurface: omegaSilver,
+        surfaceContainer: const Color(0xFF1C1D22),
+        surfaceContainerHigh: const Color(0xFF25262B),
+        onSurfaceVariant: omegaSilver,
+      ),
+      filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(
+        backgroundColor: omegaRed, foregroundColor: Colors.white,
+        disabledBackgroundColor: const Color(0xFF55202A),
+        disabledForegroundColor: const Color(0xFFBBA9AC),
+      )),
+      appBarTheme: const AppBarTheme(backgroundColor: omegaBackground, foregroundColor: omegaSilver),
+      dialogTheme: const DialogThemeData(backgroundColor: Color(0xFF1C1D22)),
+      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: omegaLink)),
+      cardTheme: const CardThemeData(color: omegaCard),
+      inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()),
+    ),
     home: const StoreHome());
 }
 
@@ -335,7 +363,7 @@ class _StoreHomeState extends State<StoreHome> {
           icon: const Icon(Icons.open_in_new), label: const Text('Abrir pagina original')),
         if (app.projectUrl.isNotEmpty) SelectableText('Projeto: ${app.projectUrl}'),
         const SizedBox(height: 12), Text(app.downloadUrl.isEmpty ? 'Pagina de catalogo: download direto indisponivel' : app.downloadUrl,
-          style: const TextStyle(fontSize: 12, color: Colors.lightBlueAccent))]))),
+          style: const TextStyle(fontSize: 12, color: omegaLink))]))),
     actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Fechar')),
       FilledButton.icon(onPressed: app.downloadUrl.isEmpty ? null : () { Navigator.pop(context); queueDownload(app); },
         icon: const Icon(Icons.download), label: Text(busy ? 'Adicionar a fila' : 'Baixar'))]));
@@ -362,9 +390,13 @@ class _StoreHomeState extends State<StoreHome> {
        BuscaInteligente.normalizar('${a.title} ${a.description} ${a.developer} ${a.category}').contains(BuscaInteligente.normalizar(activeSearchQuery!)))).toList()
       ..sort((a, b) => BuscaInteligente.pontuacao(activeSearchQuery ?? '', b.title)
           .compareTo(BuscaInteligente.pontuacao(activeSearchQuery ?? '', a.title)));
-    return Scaffold(appBar: AppBar(title: const Text('PS2 STORE by JulianoHOmega', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2)),
+    return Scaffold(appBar: AppBar(title: const Row(mainAxisSize: MainAxisSize.min, children: [
+      Text('Ω', style: TextStyle(color: omegaRed, fontSize: 32, fontWeight: FontWeight.bold)),
+      SizedBox(width: 10),
+      Flexible(child: Text('OmegaPs2Store', overflow: TextOverflow.ellipsis)),
+    ]),
       actions: [IconButton(tooltip: 'Voltar ao catalogo local', onPressed: busy || searchingOnline ? null : loadCatalog, icon: const Icon(Icons.refresh))]),
-      body: Container(decoration: const BoxDecoration(image: DecorationImage(image: AssetImage('assets/omega_background.jpeg'), fit: BoxFit.cover, colorFilter: ColorFilter.mode(Color(0xB9000000), BlendMode.darken))), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1150),
+      body: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1150),
         child: Padding(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Busca de arquivos ELF, ISO e compactados', style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
           if (searchingOnline || busy || status.startsWith('Falha') || status.startsWith('Download') || status.startsWith('Busca online') || status.contains('resultados encontrados'))
@@ -414,7 +446,7 @@ class _StoreHomeState extends State<StoreHome> {
           if (hasSearched && !searchingOnline && apps.isNotEmpty)
             Padding(padding: const EdgeInsets.only(top: 8), child: Text(
               'Resultados por origem: ${_sourceSummary()}',
-              style: const TextStyle(fontSize: 12, color: Colors.white70))),
+              style: const TextStyle(fontSize: 12, color: omegaSilver))),
           const SizedBox(height: 12), SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
             for (final c in categories) Padding(padding: const EdgeInsets.only(right: 8),
               child: ChoiceChip(label: Text(c), selected: c == category, onSelected: (_) => setState(() => category = c)))
@@ -434,12 +466,12 @@ class _StoreHomeState extends State<StoreHome> {
                 final app = filtered[i];
                 return Card(clipBehavior: Clip.antiAlias, child: InkWell(onTap: () => showDetails(app), child: Padding(
                   padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [const Icon(Icons.sports_esports, color: Colors.lightBlueAccent), const SizedBox(width: 10),
+                    Row(children: [const Icon(Icons.sports_esports, color: omegaRed), const SizedBox(width: 10),
                       Expanded(child: Text(app.title, maxLines: 1, overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17)))]),
                     const SizedBox(height: 8), Text(ResultPresentation.cleanDescription(app.description), maxLines: 2, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 4), Text('Origem: ${ResultPresentation.source(app.developer, app.projectUrl)} • ${app.developer}', maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 11, color: Colors.white70)),
+                      style: const TextStyle(fontSize: 11, color: omegaSilver)),
                     const Spacer(), Row(children: [Expanded(child: Text('${app.category} • ${ResultPresentation.format(app.downloadUrl, app.title)} • ${fileSize(app.sizeBytes)}',
                         overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12))),
                       Icon(app.downloadUrl.isEmpty ? Icons.open_in_new : Icons.download, size: 20)])
@@ -449,6 +481,6 @@ class _StoreHomeState extends State<StoreHome> {
             onPressed: () => setState(() => visibleCount += 30),
             icon: const Icon(Icons.expand_more),
             label: Text('Mostrar mais (${filtered.length - visibleCount} restantes)'))),
-        ]))))));
+        ])))));
   }
 }
