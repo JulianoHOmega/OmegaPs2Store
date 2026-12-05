@@ -4,7 +4,7 @@ Obrigado pelo interesse em melhorar a PS2 Store! O projeto aceita correções de
 
 ## Antes de começar
 
-1. Confira as [Issues existentes](https://github.com/JulianoHOmega/PS2-Store-Desktop-Mobile/issues) para evitar trabalho duplicado.
+1. Confira as [Issues existentes](https://github.com/JulianoHOmega/OmegaPs2Store/issues) para evitar trabalho duplicado.
 2. Para mudanças grandes, abra uma Issue descrevendo a proposta antes de implementar.
 3. Respeite as licenças de código, imagens e demais materiais utilizados.
 
